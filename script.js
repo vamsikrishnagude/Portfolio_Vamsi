@@ -62,8 +62,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Education accordion ──────────────────────────────────────
   document.querySelectorAll('.edu-header').forEach(header => {
+    const accordion = header.parentElement;
+    const toggle = header.querySelector('.edu-toggle');
+
+    header.setAttribute('aria-expanded', accordion.classList.contains('open'));
+    toggle.textContent = accordion.classList.contains('open') ? '−' : '+';
+
     header.addEventListener('click', () => {
-      header.parentElement.classList.toggle('open');
+      const isOpen = accordion.classList.toggle('open');
+      header.setAttribute('aria-expanded', isOpen);
+      toggle.textContent = isOpen ? '−' : '+';
     });
   });
 

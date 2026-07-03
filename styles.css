@@ -87,6 +87,10 @@ img {
   letter-spacing: 0.01em;
 }
 
+.top-nav-brand span {
+  color: var(--indigo);
+}
+
 .top-nav-links {
   display: flex;
   align-items: center;
@@ -338,6 +342,10 @@ hr.rule {
   margin-bottom: 1.2rem;
 }
 
+.hero-name-accent {
+  color: var(--indigo);
+}
+
 .hero-tagline {
   font-size: 1rem;
   font-weight: 300;
@@ -404,10 +412,10 @@ hr.rule {
    ============================================ */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-  max-width: 900px;
+  grid-template-columns: minmax(0, 560px) minmax(280px, 420px);
+  gap: clamp(2rem, 5vw, 3.25rem);
+  align-items: center;
+  max-width: 1040px;
 }
 
 .about-text p {
@@ -431,16 +439,21 @@ hr.rule {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  align-self: center;
 }
 
 .stat-card {
   background: #fff;
   border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  padding: 1.5rem;
+  border-radius: 0.9rem;
+  min-height: 118px;
+  padding: 1.25rem 1rem;
   text-align: center;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .stat-card:hover {
@@ -468,48 +481,90 @@ hr.rule {
    Experience Section
    ============================================ */
 .exp-timeline {
-  display: flex;
-  flex-direction: column;
   max-width: 780px;
 }
 
 .exp-row {
-  display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 2rem;
-  align-items: start;
-  padding: 2.2rem 0;
-  border-bottom: 1px solid var(--light);
+  display: flex;
+  gap: 1.2rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
 }
 
 .exp-row:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
 }
 
-.exp-period-col {
-  padding-top: 0.15rem;
+.exp-marker {
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.exp-line {
+  width: 2px;
+  flex: 1;
+  min-height: 1.5rem;
+  margin-top: 4px;
+  background: linear-gradient(to bottom, rgba(47, 107, 186, 0.27), rgba(168, 203, 238, 0.27));
+}
+
+.exp-logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.42rem;
+  border: 2px solid var(--light);
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.exp-logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.exp-detail-col {
+  flex: 1;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--light);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
 .exp-company {
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: var(--navy);
-  margin-bottom: 0.3rem;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
 }
 
 .exp-period {
-  font-size: 0.72rem;
+  font-size: 0.62rem;
   color: var(--muted);
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
 }
 
 .exp-role {
   font-family: var(--serif);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--indigo);
+  margin-bottom: 0.15rem;
 }
 
 .exp-sub {
@@ -674,10 +729,14 @@ hr.rule {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   padding: 1.4rem 1.8rem;
+  border: 0;
   background: var(--indigo);
   color: #fff;
   cursor: pointer;
+  font: inherit;
+  text-align: left;
   user-select: none;
   transition: background 0.2s;
 }
@@ -698,10 +757,6 @@ hr.rule {
   font-weight: 300;
   line-height: 1;
   transition: transform 0.3s;
-}
-
-.edu-accordion.open .edu-toggle {
-  transform: rotate(45deg);
 }
 
 .edu-body {
@@ -973,7 +1028,6 @@ hr.rule {
   }
 
   .exp-row {
-    grid-template-columns: 140px 1fr;
     gap: 1.5rem;
   }
 
@@ -1038,14 +1092,16 @@ hr.rule {
   }
 
   .exp-row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    gap: 0.9rem;
   }
 
-  .exp-period-col {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
+  .exp-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .exp-detail-col {
+    padding: 1.25rem 1.35rem;
   }
 
   .contact-grid {
